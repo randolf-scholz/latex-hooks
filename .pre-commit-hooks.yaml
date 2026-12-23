@@ -302,7 +302,10 @@
   types: [tex]
   entry: '(?x)
           (?P<commented>^[\t ]*+|^[\t ]*+[^%\n][^\n]*?)
-          [\_\^]\{?\\text\{\S*\w\}|\\text\{\S*\w\}[\(\[\{\\]
+          (?:
+            [\_\^]\{?\\text\{\S*\w\}
+            | \\text\{\S*\w\}[\(\[\{\\]
+          )
           (?![^\n]*?%\x20+tex:\x20+ignore)'
 - id: latex-use-label-convention
   name: '[tex] Follow label convention "\label{<tag>:<name>}".'
